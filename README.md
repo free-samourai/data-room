@@ -14,17 +14,6 @@ Requires Google Chrome (headless) and Python 3.
 This injects the logo (`logo.svg`), generates the signatures page from `signers/`,
 writes `dossier.html` / `poster.html`, and renders both PDFs.
 
-## Typography
-
-Body and headings are set in **Bitstream Charter**; the only monospaced text is
-the PGP block, the build command, and key fingerprints (**Nimbus Mono PS**). To
-switch the whole document to the typeface the U.S. Supreme Court requires for
-briefs, change one line in each template's `:root`:
-
-```
---serif:"Century Schoolbook L", Georgia, serif;
-```
-
 ## Editing the content
 
 - `dossier.template.html` — the dossier source. Plain HTML/CSS; edit prose directly.
