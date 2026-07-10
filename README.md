@@ -1,4 +1,4 @@
-# Free Samourai — Clemency Dossier
+# Free Samourai
 
 A petition for a presidential pardon of Keonne Rodriguez and William Lonergan Hill
 (S.D.N.Y. No. 24-cr-82).
@@ -32,7 +32,7 @@ briefs, change one line in each template's `:root`:
 - `__LOGO__` is replaced with `logo.svg` at build time.
 - `<!--SIGNERS_INJECT-->` in the dossier template is where signatures are placed.
 
-## Adding a PGP signature (anyone, later)
+## Adding a PGP signature
 
 The signature page is generated from `signers/*.asc`. Each file is a PGP
 clear-signed copy of the canonical statement. To add yourself:
