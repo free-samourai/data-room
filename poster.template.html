@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free Samourai, One Page</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; margin:0; padding:0; }
+  html,body{ background:#050506; }
+  :root{
+    --bg:#0b0b0c; --panel:#141416; --panel2:#101012; --line:#2a2a2e; --line-soft:#1e1e22;
+    --ink:#d3d2cc; --ink-strong:#f3f2ed; --muted:#8a8a93; --muted2:#63636c;
+    --red:#ec3b26; --red-dim:#b02c1a;
+    --serif:"Bitstream Charter","Charter","Century Schoolbook L",Georgia,serif;
+    --mono:"Nimbus Mono PS","Courier 10 Pitch",monospace;
+  }
+  .sheet{ position:relative; width:8.5in; height:11in; background:var(--bg); color:var(--ink);
+    overflow:hidden; font-family:var(--serif); }
+  .bgmark{ position:absolute; right:-1.1in; top:2.1in; width:7in; height:7in; opacity:.045; }
+  .bgmark svg{ width:100%; height:100%; }
+  .pad{ position:relative; padding:0.62in 0.7in; height:100%; display:flex; flex-direction:column; }
+
+  .top{ display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:13px; }
+  .brand svg{ width:42px; height:42px; display:block; }
+  .brand .wm{ font-size:10px; letter-spacing:.06em; color:var(--muted); line-height:1.5; }
+  .brand .wm b{ color:var(--ink-strong); letter-spacing:.1em; }
+  .cls{ font-size:8.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted2); text-align:right; line-height:1.8; }
+
+  h1{ font-size:90px; line-height:.9; font-weight:700; color:var(--ink-strong); letter-spacing:.005em; margin-top:30px; }
+  h1 .r{ color:var(--red); }
+  .deck{ font-size:15.5px; line-height:1.5; color:var(--ink); max-width:6in; margin-top:18px; }
+
+  .kv{ font-size:10px; line-height:1.9; margin-top:20px; border-top:1px solid var(--line); padding-top:12px; }
+  .kv div{ display:flex; gap:14px; }
+  .kv dt{ color:var(--red); min-width:72px; text-transform:uppercase; letter-spacing:.12em; font-size:8.5px; padding-top:2px; }
+  .kv dd{ color:var(--ink); }
+
+  .bomb{ margin-top:20px; border:1px solid var(--line); border-left:2px solid var(--red); background:var(--panel); padding:15px 18px; }
+  .bomb .lab{ font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--red); font-weight:700; margin-bottom:8px; }
+  .bomb .txt{ font-size:13.5px; line-height:1.55; color:var(--ink-strong); }
+  .bomb .txt b{ color:#fff; }
+
+  .mid{ display:flex; gap:16px; margin-top:20px; }
+  .card{ flex:1; border:1px solid var(--line); background:var(--panel); padding:14px 16px; }
+  .card h3{ font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--red); font-weight:700; margin-bottom:10px; }
+  ul{ list-style:none; }
+  ul li{ position:relative; padding-left:15px; font-size:11.5px; line-height:1.5; margin-bottom:7px; color:var(--ink); }
+  ul li::before{ content:"\2022"; position:absolute; left:1px; color:var(--red); }
+  ul li b{ color:var(--ink-strong); }
+
+  .ask{ margin-top:auto; }
+  .askbar{ border:1px solid var(--red-dim); background:var(--panel2); padding:17px 20px; }
+  .askbar .big{ font-size:14.5px; font-weight:700; color:var(--ink-strong); line-height:1.42; }
+  .askbar .big span{ color:var(--red); }
+  .foot{ display:flex; justify-content:space-between; align-items:baseline; margin-top:14px; padding-top:11px; border-top:1px solid var(--line-soft);
+    font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted2); }
+  .foot b{ color:var(--red); }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="bgmark">__LOGO__</div>
+  <div class="pad">
+    <div class="top">
+      <div class="brand">__LOGO__<div class="wm"><b>FREE SAMOURAI</b><br>freesamourai.com</div></div>
+      <div class="cls">Petition for a<br>Presidential Pardon</div>
+    </div>
+
+    <h1><span class="r">FREE</span> SAMOURAI</h1>
+    <div class="deck"><b style="color:var(--ink-strong)">Keonne Rodriguez</b> and <b style="color:var(--ink-strong)">William Lonergan Hill</b> were prosecuted by the U.S. Department of Justice for building a Bitcoin privacy wallet that never held anyone&rsquo;s money. They are now in federal prison.</div>
+
+    <dl class="kv">
+      <div><dt>Court</dt><dd>S.D.N.Y. &nbsp;·&nbsp; No. 24-cr-82 &nbsp;·&nbsp; Hon. Denise L. Cote</dd></div>
+      <div><dt>Charge</dt><dd>Conspiracy to operate an unlicensed money transmitting business (18 U.S.C. §§ 371, 1960)</dd></div>
+      <div><dt>Sentence</dt><dd>Rodriguez 60 months &nbsp;·&nbsp; Hill 48 months &nbsp;·&nbsp; $250,000 fine each &nbsp;·&nbsp; Nov 2025</dd></div>
+    </dl>
+
+    <div class="bomb">
+      <div class="lab">The fact that decides this case</div>
+      <div class="txt">On 23 August 2023 prosecutors called <b>FinCEN</b>, the Treasury bureau that writes the money-transmission rules, and asked if Samourai needed a license. With no custody, the answer was that it is <b>not a money services business</b>. They indicted anyway, and hid that call from the defense until 1 April 2025.</div>
+    </div>
+
+    <div class="mid">
+      <div class="card">
+        <h3>What Samourai was</h3>
+        <ul>
+          <li><b>Non-custodial</b> Bitcoin wallet, built in 2015</li>
+          <li>Users held their <b>own keys</b> at all times</li>
+          <li>Privacy tooling, like a <b>lock or an envelope</b></li>
+          <li>Open-source software, not a bank</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Why the pardon is right and easy</h3>
+        <ul>
+          <li>Treasury&rsquo;s <b>own bureau</b> said it was not a crime</li>
+          <li>The DOJ&rsquo;s <b>April 2025 memo</b> said stop these cases</li>
+          <li><b>No custody, no victims,</b> non-violent</li>
+          <li>Precedent set by the <b>Ross Ulbricht</b> pardon</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ask">
+      <div class="askbar">
+        <div class="big">The ask is simple. A <span>full and unconditional pardon</span> for two builders convicted on a theory the Treasury, and the Justice Department itself, had already rejected.</div>
+      </div>
+      <div class="foot">
+        <span>Co-sign with your PGP key at freesamourai.com</span>
+        <span><b>#FreeSamourai</b></span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

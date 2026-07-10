@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free Samourai, Petition for a Presidential Pardon</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; margin:0; padding:0; }
+  html,body{ background:#050506; }
+
+  :root{
+    --bg:#0b0b0c; --bg2:#0e0e10; --panel:#141416; --panel2:#101012;
+    --line:#2a2a2e; --line-soft:#1e1e22;
+    --ink:#d3d2cc; --ink-strong:#f3f2ed; --muted:#8a8a93; --muted2:#63636c;
+    --red:#ec3b26; --red-dim:#b02c1a; --red-deep:#7a1f12;
+    /* Swap --serif to "Century Schoolbook L" for the U.S. Supreme Court brief look. */
+    --serif:"Bitstream Charter","Charter","Century Schoolbook L",Georgia,serif;
+    --mono:"Nimbus Mono PS","Courier 10 Pitch",monospace;
+  }
+
+  .page{
+    position:relative; width:8.5in; height:11in;
+    padding:0.7in 0.82in 0.66in; background:var(--bg); color:var(--ink);
+    font-family:var(--serif); overflow:hidden; page-break-after:always;
+  }
+  .page:last-child{ page-break-after:auto; }
+  .mono{ font-family:var(--mono); }
+  .muted{ color:var(--muted); }
+  .red{ color:var(--red); }
+  p{ font-size:11.7px; line-height:1.62; margin-bottom:9px; }
+  b,strong{ color:var(--ink-strong); font-weight:700; }
+  em{ font-style:italic; }
+
+  /* running header + footer */
+  .rh{ display:flex; justify-content:space-between; align-items:baseline;
+    font-size:8.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted2);
+    border-bottom:1px solid var(--line-soft); padding-bottom:7px; margin-bottom:22px; }
+  .rh .l{ color:var(--red); font-weight:700; }
+  .foot{ position:absolute; left:0.82in; right:0.82in; bottom:0.4in;
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-size:8.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted2);
+    border-top:1px solid var(--line-soft); padding-top:7px; }
+  .foot .n{ color:var(--red); font-weight:700; }
+
+  /* section header: number + name only */
+  .sh{ display:flex; align-items:baseline; gap:11px; border-bottom:1px solid var(--line); padding-bottom:9px; margin-bottom:16px; }
+  .sh .no{ font-weight:700; font-size:19px; color:var(--red); line-height:1; }
+  .sh h2{ font-weight:700; font-size:19px; color:var(--ink-strong); margin:0; letter-spacing:.01em; }
+  .hr{ height:1px; background:var(--line-soft); margin:13px 0; }
+
+  /* definition list */
+  dl.kv{ font-size:10px; line-height:1.85; }
+  dl.kv div{ display:flex; gap:14px; }
+  dl.kv dt{ color:var(--red); min-width:82px; text-transform:uppercase; letter-spacing:.12em; font-size:8.5px; padding-top:2px; }
+  dl.kv dd{ color:var(--ink); flex:1; }
+
+  /* flat block */
+  .box{ border:1px solid var(--line); background:var(--panel); padding:12px 15px; margin:11px 0; }
+  .box.red-l{ border-left:2px solid var(--red); }
+  .box .bh{ font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--red); font-weight:700; margin-bottom:7px; }
+  .box p:last-child{ margin-bottom:0; }
+
+  /* lists */
+  ul.t{ list-style:none; margin:6px 0 9px; }
+  ul.t li{ position:relative; padding-left:16px; font-size:11.7px; line-height:1.56; margin-bottom:6px; }
+  ul.t li::before{ content:"\2022"; position:absolute; left:2px; color:var(--red); }
+  ul.t li b{ color:var(--ink-strong); }
+
+  ol.args{ list-style:none; counter-reset:a; margin:4px 0; }
+  ol.args>li{ position:relative; padding-left:28px; margin-bottom:11px; font-size:11.7px; line-height:1.56; }
+  ol.args>li::before{ counter-increment:a; content:counter(a) "."; position:absolute; left:0; top:0; font-weight:700; color:var(--red); font-size:12px; }
+  ol.args>li .h{ color:var(--ink-strong); font-weight:700; }
+  .cite{ display:block; font-style:italic; font-size:9.5px; color:var(--muted); margin-top:3px; }
+  .src{ font-style:italic; font-size:9.5px; color:var(--muted); }
+
+  .row{ display:flex; gap:15px; }
+  .row>div{ flex:1; }
+
+  /* record table */
+  table.rec{ width:100%; border-collapse:collapse; font-size:10.5px; }
+  table.rec td{ padding:6px 8px 6px 0; border-bottom:1px solid var(--line-soft); vertical-align:top; line-height:1.5; }
+  table.rec td.d{ color:var(--red); white-space:nowrap; width:78px; letter-spacing:.02em; font-size:9.5px; padding-top:7px; }
+  table.rec td.b b{ color:var(--ink-strong); }
+
+  /* cover */
+  .cover{ padding:0; display:flex; flex-direction:column; }
+  .cover .ci{ flex:1; padding:0.85in 0.85in 0.6in; display:flex; flex-direction:column; position:relative; }
+  .cover .top{ display:flex; justify-content:space-between; align-items:center; }
+  .cover .logo{ display:flex; align-items:center; gap:13px; }
+  .cover .logo .lg svg{ width:48px; height:48px; display:block; }
+  .cover .logo .wm{ font-size:11px; letter-spacing:.06em; color:var(--muted); line-height:1.5; }
+  .cover .logo .wm b{ color:var(--ink-strong); letter-spacing:.1em; }
+  .cover .cls{ font-size:8.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted2); text-align:right; line-height:1.8; }
+  .cover .mark{ margin-top:1.5in; }
+  .cover .mark .pre{ font-size:11px; letter-spacing:.24em; color:var(--red); text-transform:uppercase; }
+  .cover h1{ font-weight:700; font-size:92px; line-height:.9; color:var(--ink-strong); letter-spacing:.005em; margin-top:16px; }
+  .cover h1 .r{ color:var(--red); }
+  .cover .sub{ font-size:15.5px; line-height:1.5; color:var(--ink); max-width:5.4in; margin-top:20px; font-style:italic; }
+  .cover .meta{ margin-top:auto; border-top:1px solid var(--line); padding-top:16px; }
+  .cover .cf{ background:#070708; border-top:1px solid var(--line); padding:12px 0.85in;
+    display:flex; justify-content:space-between; font-size:8.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted2); }
+  .cover .cf b{ color:var(--red); }
+  .bgmark{ position:absolute; right:-0.95in; bottom:-0.6in; width:6.4in; height:6.4in; opacity:.05; }
+  .bgmark svg{ width:100%; height:100%; }
+
+  /* clemency paper */
+  .paper{ background:#efece3; color:#141414; padding:26px 32px; margin:12px 0; }
+  .paper h4{ text-align:center; font-size:13px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:3px; font-weight:700; }
+  .paper .seal{ text-align:center; font-size:8.5px; letter-spacing:.2em; text-transform:uppercase; color:#8a6f2a; margin-bottom:14px; }
+  .paper p{ color:#141414; font-size:10.7px; line-height:1.62; margin-bottom:9px; }
+  .paper .nm{ text-align:center; font-weight:700; font-size:12.5px; letter-spacing:.03em; }
+  .paper .sig .ln{ border-top:1px solid #333; width:230px; margin-top:26px; padding-top:3px; font-size:9px; letter-spacing:.06em; }
+
+  /* signatures */
+  .signer{ border:1px solid var(--line); background:var(--panel); padding:9px 12px; margin-bottom:9px; }
+  .signer .r1{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .signer .nm{ font-weight:700; font-size:12px; color:var(--ink-strong); }
+  .signer .rl{ font-size:9.5px; color:var(--muted); font-style:italic; text-align:right; }
+  .signer .fp{ font-family:var(--mono); font-size:8px; color:var(--red-dim); margin-top:3px; }
+  .signer pre{ font-family:var(--mono); font-size:7px; line-height:1.4; color:var(--muted); white-space:pre-wrap; word-break:break-all; margin-top:6px; border-top:1px solid var(--line-soft); padding-top:5px; }
+  .pgpwrap pre{ font-family:var(--mono); font-size:8px; line-height:1.5; color:var(--muted); white-space:pre-wrap; word-break:break-all; }
+  .cmd{ font-family:var(--mono); font-size:9px; color:var(--ink-strong); background:#000; border:1px solid var(--line); padding:8px 10px; margin:8px 0 0; display:block; }
+  .endmark{ width:38px; height:38px; margin:0 auto 12px; }
+  .endmark svg{ width:38px; height:38px; display:block; }
+  .wordmark{ font-size:15px; letter-spacing:.24em; color:var(--ink-strong); font-weight:700; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="page cover">
+  <div class="ci">
+    <div class="bgmark">__LOGO__</div>
+    <div class="top">
+      <div class="logo">
+        <div class="lg">__LOGO__</div>
+        <div class="wm"><b>FREE SAMOURAI</b><br>freesamourai.com</div>
+      </div>
+      <div class="cls">Petition for Executive Clemency<br>Prepared for the Office of the Pardon Attorney</div>
+    </div>
+
+    <div class="mark">
+      <div class="pre">A Department of Justice prosecution</div>
+      <h1><span class="r">FREE</span><br>SAMOURAI</h1>
+      <div class="sub">A request that the President pardons the Samourai developers.</div>
+    </div>
+
+    <div class="meta">
+      <dl class="kv">
+        <div><dt>Court</dt><dd>S.D.N.Y. &nbsp;·&nbsp; No. 24-cr-82 &nbsp;·&nbsp; Hon. Denise L. Cote</dd></div>
+        <div><dt>Charge</dt><dd>Conspiracy to operate an unlicensed money transmitting business (18 U.S.C. §§ 371, 1960)</dd></div>
+        <div><dt>Plea</dt><dd>Rodriguez 29 Jul 2025 &nbsp;·&nbsp; Hill 30 Jul 2025</dd></div>
+        <div><dt>Sentence</dt><dd>Rodriguez 60 months (6 Nov 2025) &nbsp;·&nbsp; Hill 48 months (19 Nov 2025) &nbsp;·&nbsp; $250,000 fine each</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="cf"><span>Clemency Dossier · Working Draft</span><span><b>freesamourai.com</b> · Version 3</span></div>
+</section>
+
+<!-- ============================== SUMMARY ============================== -->
+<section class="page">
+  <div class="rh"><span class="l">Free Samourai</span><span>Pardon Petition · No. 24-cr-82</span></div>
+  <div class="sh"><h2>Summary</h2></div>
+
+  <p style="font-size:13px;line-height:1.62;">Keonne Rodriguez and William Hill built <b>Samourai Wallet</b> in 2015, a non-custodial Bitcoin wallet. It never held a user&rsquo;s coins, because users held their own keys. In April 2024 the Department of Justice charged the two with running an unlicensed money transmitting business. They are now in federal prison.</p>
+
+  <div class="box red-l">
+    <div class="bh">The one fact that decides this case</div>
+    <p>On 23 August 2023, before the indictment, prosecutors called <b>FinCEN</b>, the Treasury bureau that writes the money-transmission rules, and asked whether Samourai needed a money-transmitter license. Because Samourai takes no custody, the answer indicated that it is <b>not</b> a money services business. The government indicted anyway, and did not disclose that call to the defense until 1 April 2025, roughly eighteen months later. <span class="src">(Defense briefs, S.D.N.Y. No. 24-cr-82, May 2025.)</span></p>
+  </div>
+
+  <div class="box">
+    <div class="bh">Not the country, one office</div>
+    <p>This was never the United States against a crime. It was the Department of Justice, through its Southern District of New York, advancing a Section 1960 theory that <b>FinCEN had rejected</b> and that the <b>Department&rsquo;s own leadership later disowned</b>, while Coin Center, the DeFi Education Fund, the Blockchain Association, and the Bitcoin Policy Institute filed briefs urging a court to dismiss it. One office on one side, and the developers&rsquo; own government and industry on the other.</p>
+  </div>
+
+  <div class="hr"></div>
+  <p style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:8px;">Contents</p>
+  <div class="row">
+    <div>
+      <dl class="kv">
+        <div><dt>One</dt><dd>Executive summary</dd></div>
+        <div><dt>Two</dt><dd>The pardon document</dd></div>
+        <div><dt>Three</dt><dd>The request</dd></div>
+      </dl>
+    </div>
+    <div>
+      <dl class="kv">
+        <div><dt>Four</dt><dd>Political analysis</dd></div>
+        <div><dt>Five</dt><dd>Who stands with them</dd></div>
+        <div><dt>Six</dt><dd>What is at stake</dd></div>
+      </dl>
+    </div>
+    <div>
+      <dl class="kv">
+        <div><dt>Seven</dt><dd>Legal analysis</dd></div>
+        <div><dt>Eight</dt><dd>Reframing</dd></div>
+        <div><dt>Appx.</dt><dd>Record · Signatures · Sources</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="foot"><span>freesamourai.com</span><span>Summary · <span class="n">02</span></span></div>
+</section>
+
+<!-- ============================== 1 EXEC ============================== -->
+<section class="page">
+  <div class="rh"><span class="l">Free Samourai</span><span>Pardon Petition · No. 24-cr-82</span></div>
+  <div class="sh"><span class="no">1</span><h2>Executive Summary</h2></div>
+
+  <p>Samourai Wallet was open-source privacy software. Like a browser, a lock, or an envelope, it was a tool, and its authors never touched what users put through it. Users held their own keys and controlled their own coins. That is the meaning of <b>non-custodial</b>, and it is the whole of the case.</p>
+
+  <p>The federal money-transmission statute, 18 U.S.C. § 1960, reaches those who transmit funds <em>for</em> another. Samourai transmitted nothing for anyone. Before charging, the prosecutors asked the responsible regulator whether the statute even applied, and were told that it did not. They charged anyway, held back the answer for a year and a half, and, facing two defendants who could not outspend the government, obtained guilty pleas to a single count.</p>
+
+  <div class="box red-l">
+    <div class="bh">What is asked</div>
+    <p><b>A full and unconditional pardon for both men.</b> The predicates are clean. Non-custodial software, no victims of the developers&rsquo; own hand, a charge the Treasury and later the Department&rsquo;s own leadership disavowed, and convictions produced by plea under overwhelming asymmetry. This is what the pardon power exists to correct.</p>
+  </div>
+
+  <div class="row">
+    <div><ul class="t">
+      <li><b>Right.</b> Treasury&rsquo;s own bureau said it was not transmission.</li>
+      <li><b>Right.</b> Publishing code is protected speech.</li>
+      <li><b>Right.</b> No custody, no victims, non-violent.</li>
+    </ul></div>
+    <div><ul class="t">
+      <li><b>Easy.</b> Direct precedent in the Ulbricht pardon.</li>
+      <li><b>Easy.</b> No fiscal cost, no public-safety risk.</li>
+      <li><b>Easy.</b> It rebukes a prosecution the DOJ now disowns.</li>
+    </ul></div>
+  </div>
+
+  <p>What follows is a complete file. A signable pardon, the public request, the political reality, a candid legal analysis grounded in the docket, the record itself, and a page where developers and founders may add verifiable signatures.</p>
+
+  <div class="foot"><span>freesamourai.com</span><span>Executive Summary · <span class="n">03</span></span></div>
+</section>
+
+<!-- ============================== 2 PARDON DOC ============================== -->
+<section class="page">
+  <div class="rh"><span class="l">Free Samourai</span><span>Pardon Petition · No. 24-cr-82</span></div>
+  <div class="sh"><span class="no">2</span><h2>The Pardon Document</h2></div>
+
+  <div class="paper">
+    <h4>Grant of Executive Clemency</h4>
+    <div class="seal">The President of the United States of America</div>
+    <p>To all to whom these presents shall come, greeting.</p>
+    <p>Be it known, that this day I, the President of the United States, pursuant to my authority under Article II, Section 2, Clause 1 of the Constitution, have granted, and by these presents do grant, a <b>full and unconditional pardon</b> unto</p>
+    <p class="nm">KEONNE RODRIGUEZ &nbsp;and&nbsp; WILLIAM LONERGAN HILL</p>
+    <p>for the offense of conspiracy to operate an unlicensed money transmitting business, and for any and all offenses against the United States arising from their creation, development, publication, and promotion of the Samourai Wallet software. This grant remits the remainder of the sentences imposed upon them in the United States District Court for the Southern District of New York (No. 24-cr-82), the fines assessed, and all disabilities attaching thereto.</p>
+    <p>This act affirms that the writing and publication of software is an exercise of liberty, and that an unsettled and contested regulatory theory should not fall as a term of imprisonment upon private citizens.</p>
+    <div class="sig">
+      <div class="ln">The President</div>
+      <div class="ln" style="width:170px;">Date, Washington, D.C.</div>
+    </div>
+  </div>
+
+  <div class="box"><div class="bh">Note for counsel</div>
+    <p>A presidential pardon requires no recommendation from the Department of Justice and is not subject to judicial review, so it may issue directly. Because the sentences have already been imposed, the operative effect is a commutation of the remaining custodial terms and a remission of the fines, delivered within a full pardon that also restores civil disabilities. Nothing beyond the President&rsquo;s signature is required.</p>
+  </div>
+
+  <div class="foot"><span>freesamourai.com</span><span>The Pardon Document · <span class="n">04</span></span></div>
+</section>
+
+<!-- ============================== 3 THE REQUEST ============================== -->
+<section class="page">
+  <div class="rh"><span class="l">Free Samourai</span><span>Pardon Petition · No. 24-cr-82</span></div>
+  <div class="sh"><span class="no">3</span><h2>The Request</h2></div>
+
+  <p>The request is simple, and it can be granted in a day. Pardon Keonne Rodriguez and William Hill, and say so plainly on Truth Social. There is no hearing, no legislation, and no cost. A short post that the developers are free would be heard at once by the millions who have followed this case, and it would settle the matter.</p>
+
+  <div class="box red-l">
+    <div class="bh">The whole of it</div>
+    <p style="font-size:13px;color:var(--ink-strong);font-style:italic;">Free the Samourai developers. Writing software is not a crime, and financial privacy is not a crime. This should never have been a prosecution.</p>
+  </div>
+
+  <p>If the case is ever questioned, it answers itself in three plain facts. None of them needs a talking point, only the record.</p>
+
+  <div class="box"><p style="font-size:11.5px;"><b>It was not money laundering.</b> Treasury&rsquo;s own bureau, FinCEN, told the prosecutors in writing that non-custodial software is not money transmission. The Department withheld that for a year and a half.</p></div>
+  <div class="box"><p style="font-size:11.5px;"><b>It threatens every developer.</b> If publishing code counts as running a money transmitter, any programmer whose tool touches value is exposed. The wallet never held a cent of anyone&rsquo;s money.</p></div>
+  <div class="box"><p style="font-size:11.5px;"><b>The government itself walked it back.</b> In April 2025 the Department&rsquo;s own leadership ordered an end to exactly this kind of prosecution. The case went to sentencing regardless.</p></div>
+
+  <div class="box red-l"><div class="bh">Three words carry it</div>
+    <p><b>Privacy</b>, because everyone wants it. <b>Fairness</b>, because the government hid the evidence. <b>Freedom</b>, because no one should go to prison for publishing software.</p>
+  </div>
+
+  <div class="foot"><span>freesamourai.com</span><span>The Request · <span class="n">05</span></span></div>
+</section>
+
+<!-- ============================== 4 POLITICS ============================== -->
+<section class="page">
+  <div class="rh"><span class="l">Free Samourai</span><span>Pardon Petition · No. 24-cr-82</span></div>
+  <div class="sh"><span class="no">4</span><h2>Political Analysis</h2></div>
+
+  <p>In early 2025 the President pardoned <b>Ross Ulbricht</b>. The crypto and libertarian right did not react with ambivalence. They celebrated, and they remembered. Samourai is the cleaner and lower-risk sequel, with sympathetic builders, no life sentence to explain, and a fact pattern that improves the more it is examined.</p>
+
+  <div class="row">
+    <div>
+      <p style="font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:6px;">Energized by clemency</p>
+      <ul class="t">
+        <li><b>The crypto electorate.</b> Tens of millions of owners, courted by both parties.</li>
+        <li><b>Privacy and civil-liberties voters.</b> Left and right align here.</li>
+        <li><b>Developers and open source.</b> Those who fear they are next.</li>
+        <li><b>Builders and advocacy groups.</b> Organized, vocal, and watching.</li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:6px;">Opposed to it</p>
+      <ul class="t">
+        <li>A few former Southern District prosecutors, the office accused of hiding evidence.</li>
+        <li>Reflexive opponents, regardless of the facts.</li>
+        <li>No organized, sympathetic victim bloc to carry a counter-story.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box"><div class="bh">Net</div><p>Intense and durable gratitude from a mobilized constituency, set against diffuse and easily answered opposition. That asymmetry is the textbook profile of a pardon worth granting, and it costs nothing.</p></div>
+
+  <div class="foot"><span>freesamourai.com</span><span>Political Analysis · <span class="n">06</span></span></div>
+</section>
+
+<!-- ============================== 5 WHO STANDS WITH THEM ============================== -->
+<section class="page">
+  <div class="rh"><span class="l">Free Samourai</span><span>Pardon Petition · No. 24-cr-82</span></div>
+  <div class="sh"><span class="no">5</span><h2>Who Stands With Them</h2></div>
+
+  <p>Long before any pardon was sought, this prosecution drew formal opposition from across technology and civil society. Four leading organizations filed amicus briefs asking the court to dismiss the case, on one shared ground, that charging developers who never control user funds falls outside the money-transmission statute.</p>
+
+  <div class="row">
+    <div><ul class="t">
+      <li><b>Coin Center.</b> Running a coinjoin server does not mean the developers controlled anyone&rsquo;s funds.</li>
+      <li><b>DeFi Education Fund.</b> They only wrote software, and users moved their own money.</li>
+    </ul></div>
+    <div><ul class="t">
+      <li><b>Blockchain Association.</b> The theory criminalizes ordinary software development.</li>
+      <li><b>Bitcoin Policy Institute.</b> The charge runs against Treasury&rsquo;s own guidance.</li>
+    </ul></div>
+  </div>
+
+  <div class="box red-l"><div class="bh">The precedent is already set</div>
+    <p>The clemency granted to <b>Ross Ulbricht</b> in early 2025 answered the hard question in advance. Freeing a builder from a case widely seen as overreach was welcomed, not divisive. Samourai is the cleaner case, with no custody, no violence, and the government&rsquo;s own agencies on the developers&rsquo; side of the law.</p>
+  </div>
+
+  <div class="box"><div class="bh">Aligned with informed opinion</div><p>Non-custodial defendants. No victims of the developers&rsquo; own hand. No public-safety concern. A charge the Treasury and the Department both disowned, and that the industry and civil-liberties groups asked a court to throw out. Granting relief here follows the weight of expert opinion rather than defying it.</p></div>
+
+  <div class="foot"><span>freesamourai.com</span><span>Who Stands With Them · <span class="n">07</span></span></div>
+</section>
+
+<!-- ============================== 6 WHAT IS AT STAKE ============================== -->
+<section class="page">
+  <div class="rh"><span class="l">Free Samourai</span><span>Pardon Petition · No. 24-cr-82</span></div>
+  <div class="sh"><span class="no">6</span><h2>What Is at Stake</h2></div>
+
+  <p>The facts are narrow, but the consequence is not. If publishing non-custodial software can be charged as operating a money-transmitting business, the theory does not stop at Samourai. It reaches every developer who writes a tool that touches value and cannot control what strangers do with it.</p>
+
+  <ul class="t">
+    <li><b>Every developer is put on notice.</b> The line between writing a program and running a business dissolves, and an author becomes answerable for the acts of users.</li>
+    <li><b>Privacy tools chill first.</b> The builders most exposed are those protecting financial privacy, which is the ordinary and lawful condition of using cash.</li>
+    <li><b>Talent leaves.</b> Engineers build where shipping code will not put them in a cell. A theory this broad exports the future to other countries.</li>
+    <li><b>A prosecutor overruled the regulator.</b> FinCEN sets money-transmission policy, yet here an indictment displaced it, with no notice to the public that policy binds.</li>
+  </ul>
+
+  <div class="box red-l"><div class="bh">The point</div>
+    <p>A pardon does not just free two people. It restores a boundary the country depends on, that writing and publishing software is not the same as committing the acts of those who use it. That line protects every programmer in America, and everyone who wants the next tools built here.</p>
+  </div>
+
+  <div class="foot"><span>freesamourai.com</span><span>What Is at Stake · <span class="n">08</span></span></div>
+</section>
+
+<!-- ============================== 7A LEGAL ============================== -->
+<section class="page">
+  <div class="rh"><span class="l">Free Samourai</span><span>Pardon Petition · No. 24-cr-82</span></div>
+  <div class="sh"><span class="no">7</span><h2>Legal Analysis, part one</h2></div>
+
+  <p>Credibility requires candor, so concede everything real, and only then argue. A reviewer should assume the worst plausible reading of intent and still arrive at the same place, because the pardon case does not need these men to be saints.</p>
+
+  <div class="box" style="border-color:var(--red-deep);">
+    <div class="bh">Conceded in full</div>
+    <ul class="t" style="margin:0;">
+      <li>Both <b>pleaded guilty</b> to the money-transmitting count. Convictions exist, not mere accusations.</li>
+      <li>The indictment alleged over <b>$2 billion</b> in volume, and the court entered a forfeiture money judgment of <b>$237,832,360.55</b>. <span class="src">(Judgment, 20 Nov 2025.)</span></li>
+      <li>The government alleged proceeds tied to drug trafficking, darknet markets, fraud, sanctioned jurisdictions, and worse.</li>
+      <li>Evidence indicated the founders <b>knew</b> some users were criminal, and one promoted the mixing feature on a darknet forum.</li>
+    </ul>
+  </div>
+
+  <p>None of this is contested here. A pardon does not require innocence. It requires that justice and mercy point the same way, and that a knowing bad actor still cannot be convicted of a crime that was not one.</p>
+
+  <div class="box red-l"><p style="font-size:12.5px;font-style:italic;color:var(--ink-strong);">Even granting every hostile inference, the core charge rests on a theory the Treasury&rsquo;s own bureau declined to endorse, and the prosecuting office knew it, and stayed silent for a year and a half.</p></div>
+
+  <p style="font-size:10px;color:var(--muted);font-style:italic;">The arguments follow, grounded in the docket.</p>
+
+  <div class="foot"><span>freesamourai.com</span><span>Legal Analysis · <span class="n">09</span></span></div>
+</section>
+
+<!-- ============================== 7B LEGAL ============================== -->
+<section class="page">
+  <div class="rh"><span class="l">Free Samourai</span><span>Pardon Petition · No. 24-cr-82</span></div>
+  <div class="sh"><span class="no">7</span><h2>Legal Analysis, part two</h2></div>
+
+  <ol class="args">
+    <li><span class="h">No custody, so no Section 1960 violation.</span> The statute reaches transmitting funds <em>for</em> another. Samourai held nothing, and users kept their keys throughout. Prosecuting the authors of self-custody software is prosecuting the makers of locks and envelopes for their contents.
+      <span class="cite">Defendants&rsquo; Motion to Dismiss, S.D.N.Y. No. 24-cr-82 (May 29, 2025).</span></li>
+    <li><span class="h">Treasury&rsquo;s bureau agreed, and it was hidden.</span> A call to FinCEN on 23 August 2023 indicated that, absent custody, Samourai is not a money services business. The government did not disclose it until 1 April 2025, after the court&rsquo;s Rule 5(f) order of 9 July 2024. The defense called it classic and untimely suppressed evidence.
+      <span class="cite">Defense letters on delayed disclosure, May 2025.</span></li>
+    <li><span class="h">The Department itself repudiated the theory.</span> On 7 April 2025 the Deputy Attorney General&rsquo;s memorandum on ending regulation by prosecution directed the Department to stop pursuing mixers and wallets for regulatory violations. The case proceeded to plea and sentence regardless.
+      <span class="cite">Deputy Attorney General memorandum, Apr. 7, 2025.</span></li>
+    <li><span class="h">No fair notice, and code is speech.</span> A novel Section 1960 theory that the responsible regulator had rejected gave no fair warning, which raises due-process and First-Amendment problems, since writing and publishing software is protected expression.</li>
+    <li><span class="h">Knowledge is not conspiracy.</span> Under the <em>Falcone</em> line of cases, knowing that a buyer may misuse a lawful good does not make the seller a co-conspirator. General tools serve good and bad actors alike, among them cash, cars, Tor, and Signal.</li>
+  </ol>
+
+  <div class="box" style="border-color:var(--red-deep);"><div class="bh">The disparity</div>
+    <p>Global banks have laundered hundreds of billions in real criminal proceeds and paid fines, with no executive imprisoned. Here, two developers who held <b>none</b> of anyone&rsquo;s money face years in a cell and a $237 million forfeiture, on a charge the Treasury and the Department both disowned. That imbalance is what clemency exists to correct.</p>
+  </div>
+
+  <div class="foot"><span>freesamourai.com</span><span>Legal Analysis · <span class="n">10</span></span></div>
+</section>
+
+<!-- ============================== 8 REFRAME ============================== -->
+<section class="page">
+  <div class="rh"><span class="l">Free Samourai</span><span>Pardon Petition · No. 24-cr-82</span></div>
+  <div class="sh"><span class="no">8</span><h2>Reframing</h2></div>
+
+  <p>Strip the docket away and the real question comes into focus. Two people wrote a program, published it, and let anyone run it. The government charged them for what strangers later did with the tool.</p>
+
+  <div class="box red-l" style="padding:16px 18px;">
+    <ul class="t" style="margin:0;">
+      <li><b>Cash is legal, and private.</b> Financial privacy is the ordinary condition of a free people, not evidence of a crime. Samourai carried that old liberty into a digital age.</li>
+      <li><b>Code is speech.</b> To write and publish software is to express an idea in a precise language. Punishing its authors for the use others make of it is punishing speech for its downstream effects.</li>
+      <li><b>The tool is not the act.</b> We do not jail the locksmith for the burglar, the phone company for the call, or the compiler for the program it builds.</li>
+    </ul>
+  </div>
+
+  <p>Every generation prosecutes the people who build the future, and every generation later regrets it. A pardon here is not leniency toward crime. It is a correction, and a signal, that the United States is where the future gets built, and not where its builders are jailed.</p>
+
+  <div class="box"><p style="font-size:13px;font-style:italic;color:var(--ink-strong);margin:0;">&ldquo;There is no greater form of speech than transacting.&rdquo; <span style="font-style:normal;font-size:10px;color:var(--muted);">Keonne Rodriguez</span></p></div>
+
+  <div class="foot"><span>freesamourai.com</span><span>Reframing · <span class="n">11</span></span></div>
+</section>
+
+<!-- ============================== APPENDIX A RECORD ============================== -->
+<section class="page">
+  <div class="rh"><span class="l">Free Samourai</span><span>Pardon Petition · No. 24-cr-82</span></div>
+  <div class="sh"><span class="no">A</span><h2>Docket Record</h2></div>
+
+  <table class="rec">
+    <tr><td class="d">22 Jan 24</td><td class="b">Samourai and twenty-five Bitcoin companies co-sign a comment letter opposing FinCEN&rsquo;s Section 311 mixing proposal, on the ground that it conflates a technical process with a business model.</td></tr>
+    <tr><td class="d">23 Aug 23</td><td class="b"><b>Call to FinCEN.</b> Prosecutors ask whether Samourai needs a money-transmitter license. The answer indicates that, absent custody, it is not a money services business. <span class="src">(Disclosed 1 Apr 2025.)</span></td></tr>
+    <tr><td class="d">14 Feb 24</td><td class="b"><b>Sealed superseding indictment.</b> Count One under Section 1956 for money laundering, and Count Two under Sections 371 and 1960 for unlicensed transmitting.</td></tr>
+    <tr><td class="d">24 Apr 24</td><td class="b"><b>Unsealed, with arrests.</b> Rodriguez in Pennsylvania, Hill in Portugal. The domain and servers are seized, and the FBI issues a public advisory.</td></tr>
+    <tr><td class="d">09 Jul 24</td><td class="b">Hill&rsquo;s initial appearance. The court issues Rule 5(f) disclosure instructions. A $3 million bond is set.</td></tr>
+    <tr><td class="d">01 Apr 25</td><td class="b"><b>The government discloses the 23 August 2023 FinCEN call</b>, about eighteen months on. This opens the disclosure dispute.</td></tr>
+    <tr><td class="d">07 Apr 25</td><td class="b"><b>Deputy Attorney General memorandum</b> directs the Department to end regulation by prosecution of mixers and wallets.</td></tr>
+    <tr><td class="d">May 25</td><td class="b">Defense letters press the disclosure issue, and the motion to dismiss argues that Samourai is not a money transmitter under Section 1960, that there was no fair notice, and that the laundering count is insufficient.</td></tr>
+    <tr><td class="d">Jul 25</td><td class="b"><b>Guilty pleas</b> to the money-transmitting count, Rodriguez on 29 July and Hill on 30 July. Trial had been set for November.</td></tr>
+    <tr><td class="d">06 Nov 25</td><td class="b"><b>Rodriguez sentenced</b> to 60 months, with three years of supervised release and a $250,000 fine.</td></tr>
+    <tr><td class="d">19 Nov 25</td><td class="b"><b>Hill sentenced</b> to 48 months, with three years of supervised release and a $250,000 fine.</td></tr>
+    <tr><td class="d">20 Nov 25</td><td class="b"><b>Judgment.</b> A joint forfeiture money judgment of $237,832,360.55 is entered.</td></tr>
+  </table>
+  <p style="font-size:9.5px;color:var(--muted);font-style:italic;margin-top:9px;">Compiled from the public docket index at freesamourai.com/court-documents. Confirm exact entries against the primary filings before any official use.</p>
+
+  <div class="foot"><span>freesamourai.com</span><span>Docket Record · <span class="n">12</span></span></div>
+</section>
+
+<!-- ============================== APPENDIX B SIGNATURES ============================== -->
+<section class="page">
+  <div class="rh"><span class="l">Free Samourai</span><span>Pardon Petition · No. 24-cr-82</span></div>
+  <div class="sh"><span class="no">B</span><h2>Signatures</h2></div>
+
+  <div class="box">
+    <div class="bh">Canonical statement</div>
+    <p style="font-style:italic;color:var(--ink);margin:0;">I support a full and unconditional pardon for Keonne Rodriguez and William Lonergan Hill. Writing and publishing software is not a crime. (freesamourai.com)</p>
+  </div>
+
+  <div class="box">
+    <div class="bh">Add your name</div>
+    <p style="margin:0;font-size:11px;">Clear-sign the statement with your PGP key, add the file to the <span class="mono" style="color:var(--red);">signers</span> folder, and rebuild. Put your name, role, and key fingerprint inside the signed text so that your signature covers them.</p>
+    <span class="cmd">gpg --clearsign --digest-algo SHA512 statement.txt  &rarr;  signers/your-handle.asc</span>
+  </div>
+
+  <p style="font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700;margin:13px 0 7px;">Signatories</p>
+  <!--SIGNERS_INJECT-->
+
+  <div class="foot"><span>freesamourai.com</span><span>Signatures · <span class="n">13</span></span></div>
+</section>
+
+<!-- ============================== APPENDIX C SOURCES ============================== -->
+<section class="page">
+  <div class="rh"><span class="l">Free Samourai</span><span>Pardon Petition · No. 24-cr-82</span></div>
+  <div class="sh"><span class="no">C</span><h2>Sources</h2></div>
+
+  <table class="rec">
+    <tr><td class="d">Docket</td><td class="b">Public docket index for the Samourai Wallet prosecution, S.D.N.Y. No. 24-cr-82, at freesamourai.com/court-documents, including the indictment, motion to dismiss, disclosure letters, and judgment.</td></tr>
+    <tr><td class="d">Charges</td><td class="b">United States Attorney&rsquo;s Office, Southern District of New York, arrest, guilty-plea, and sentencing press releases, and IRS Criminal Investigation announcements.</td></tr>
+    <tr><td class="d">FinCEN</td><td class="b">Bitcoin Policy Institute, on FinCEN&rsquo;s view that the case ran against Treasury&rsquo;s guidance, and Bitcoin Magazine, on the withholding of evidence.</td></tr>
+    <tr><td class="d">Disclosure</td><td class="b">CoinDesk, on the delayed FinCEN disclosure dispute, and The Block, on the defense filings regarding withheld evidence.</td></tr>
+    <tr><td class="d">DOJ policy</td><td class="b">Deputy Attorney General memorandum on ending regulation by prosecution, April 7, 2025.</td></tr>
+    <tr><td class="d">Parallel</td><td class="b">CoinDesk, on prosecutors calling the FinCEN opinion irrelevant in the Roman Storm (Tornado Cash) case.</td></tr>
+    <tr><td class="d">Interview</td><td class="b">Reason, in its interview with Keonne Rodriguez before he reported to prison.</td></tr>
+    <tr><td class="d">Campaign</td><td class="b">freesamourai.com, for court documents, news, and resources.</td></tr>
+  </table>
+
+  <div class="box"><div class="bh">A note on accuracy</div><p>This is an advocacy document. Every factual assertion is drawn from the public record above, and quotations are reproduced as reported. Counsel should verify dates, docket numbers, and quotations against the primary filings before any official submission.</p></div>
+
+  <div style="margin-top:24px;text-align:center;">
+    <div class="endmark">__LOGO__</div>
+    <div class="wordmark">FREE <span class="red">SAMOURAI</span></div>
+    <div style="font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px;">Writing software is not a crime</div>
+  </div>
+
+  <div class="foot"><span>freesamourai.com</span><span>Sources · <span class="n">14</span></span></div>
+</section>
+
+</body>
+</html>
